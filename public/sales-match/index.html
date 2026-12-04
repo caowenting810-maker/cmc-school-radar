@@ -234,9 +234,9 @@ th{color:var(--sub);font-weight:600;background:#fafbfc;position:sticky;top:0}
       <li><b>沟通风格</b>：用 MBTI 四维偏好强度（测评报告条形图读数）与家庭风格比对。每一维得分 = 50 + 50 × 方向一致度 × 强度，下限 15。例如家庭“看感觉重情感”，F 倾向越强的顾问越高，T 倾向越强越低。</li>
       <li><b>顾虑应对</b>：客户顾虑映射到顾问五项能力（1-5分）：价格→异议处理/谈判；专业度→专业分析；服务细致→执行与细节；信任→关系与共情；急签→推进成交；多家比较→专业+谈判。</li>
     </ul>
-    <h4>3. 破冰建立关系（主管评分，10分制）</h4>
+    <h4>3. 破冰建立关系（10分制）</h4>
     <p>销售和陌生客户谈出个人信息、精准判断客户类型、后续 strong close，都需要前期有双方的情感黏合，形成互相认可、互相信任的关系。产品和方案差不多时，“情感天平”往往起决定作用：家长感到被认可、被重视，就不必反复对比机构。</p>
-    <ul><li>得分 = 主管评分 ÷ 10，默认权重 15；客户较难搞、在比较多家机构、或有信任顾虑时，权重 ×1.5。</li>
+    <ul><li>得分 = 分数 ÷ 10，默认权重 15；客户较难搞、在比较多家机构、或有信任顾虑时，权重 ×1.5。</li>
     <li>6 分及以下会提示「破冰建立关系偏弱」，并建议首谈先破冰或安排关系型同事陪谈。</li></ul>
     <h4>3b. 3P 软实力（Passion 热情 / Persistence 坚持 / Professional 专业）</h4>
     <p>专业能力（“术”）在招聘环节就能把关；真正拉开 Top Sales 差距、并让业绩长期保持的是 <b>Passion</b> 和 <b>Persistence</b>，遇到“难搞”家长时尤其明显。计分方式：</p>
@@ -244,7 +244,7 @@ th{color:var(--sub);font-weight:600;background:#fafbfc;position:sticky;top:0}
       <li>3P 得分 = Passion×40% + Persistence×40% + Professional×20%；客户难搞时调整为 45% / 45% / 10%。</li>
       <li>3P 维度权重随客户难度放大：普通 ×0.5，较难搞 ×2，非常难搞 ×3。效果是：专业匹配差不多时，热情和韧性更强的顾问会排到前面。</li>
       <li>客户难度可以手动选，也会从描述里自动识别（如“不认可”“失望”“质疑”“对比多家”“中介”等）。</li>
-      <li>3P 采用 10 分制主管评分：深圳三位为主管直接打分；北京、上海按主管评价换算（热情型 9 分、非热情型 5 分；坚持型 8 分、非坚持型 5 分，Allen 耐心多一点记 6 分），Professional 暂沿用原估算。<b>系统无法从测评里读出 3P</b>，请主管每季度按实战表现在档案页校准。</li>
+      <li>3P 采用 10 分制，可在「顾问档案」页调整。</li>
     </ul>
     <h4>4. 负荷均衡（可选）</h4>
     <p>在档案里填写每位顾问当前负荷（0-100%），扣分 = 负荷 × 负荷权重 ÷ 100。默认权重为 0，即不考虑；旺季可调到 10-15，避免好单都堆给同一个人。</p>
@@ -414,19 +414,19 @@ const DEFAULT_TEAM=[
 /* 3P（Passion 热情 / Persistence 坚持 / Professional 专业），10 分制。
    初评依据：销售画像表的管理者描述 + 简历中的长期业绩与在岗年限；系统无法从测评中读出 3P，须由主管按实战表现校准。 */
 const P3_INIT={ /* 10分制：[Passion, Persistence, Professional, 依据] */
- liulin:[5,8,10,'主管评价：北京、上海只有杨晶晶属于热情型；北京5位销售都属于耐心坚持型（刘琳标签为耐心坚持）。专业分沿用原估算（16年一线、连续四年全国销冠）'],
- shenwei:[5,8,9,'主管评价：不属于热情型；北京5位销售都属于耐心坚持型。专业分沿用原估算'],
- yangjj:[9,8,7,'主管评价：北京、上海唯一的热情型；北京5位销售都属于耐心坚持型。专业分沿用原估算'],
- wangzl:[5,8,8,'主管评价：不属于热情型；耐心坚持（标签为耐心坚持）。专业分沿用原估算'],
- zhaoxy:[5,8,6,'主管评价：不属于热情型；北京5位销售都属于耐心坚持型。专业分沿用原估算'],
- zhaojing:[9,7,8,'主管评分'],
- mandy:[8,8,9,'主管评分'],
- liujr:[8,9,8,'主管评分'],
- huxb:[5,5,10,'主管评价：不属于热情型；不是坚持类型（不行就不行）。专业分沿用原估算'],
- tina:[5,5,8,'主管评价：不属于热情型；不是坚持类型（不行就不行）。专业分沿用原估算'],
- allen:[5,6,8,'主管评价：不属于热情型；不算坚持类型，但比胡、罗更有耐心。专业分沿用原估算']
+ liulin:[5,8,10,''],
+ shenwei:[5,8,9,''],
+ yangjj:[9,8,7,''],
+ wangzl:[5,8,8,''],
+ zhaoxy:[5,8,6,''],
+ zhaojing:[9,7,8,''],
+ mandy:[8,8,9,''],
+ liujr:[8,9,8,''],
+ huxb:[5,5,10,''],
+ tina:[5,5,8,''],
+ allen:[5,6,8,'']
 };
-/* 破冰建立关系（1-10）：北京、上海为主管评分；深圳三位暂按画像估算，待主管评分 */
+/* 破冰建立关系（1-10） */
 const RAPPORT_INIT={yangjj:[9,'主管评分'],wangzl:[8,'主管评分'],zhaoxy:[8,'主管评分'],liulin:[6,'主管评分'],shenwei:[6,'主管评分'],allen:[8,'主管评分'],huxb:[7,'主管评分'],tina:[7,'主管评分'],
  mandy:[8,'主管评分'],liujr:[8,'主管评分'],zhaojing:[9,'主管评分']};
 const CH_FEEDBACK={};
@@ -445,10 +445,10 @@ const TYPE_NOTES={
 };
 
 /* ======================= 状态 ======================= */
-const LS_TEAM='cmc_match_team_v8',LS_W='cmc_match_w_v8';
+const LS_TEAM='cmc_match_team_v9',LS_W='cmc_match_w_v9';
 let TEAM=load(LS_TEAM)||clone(DEFAULT_TEAM);
 TEAM.forEach(c=>{if(c.feedback&&/渠道反馈/.test(c.feedback)) delete c.feedback;});
-try{['cmc_match_team_v6','cmc_match_w_v6','cmc_match_team_v7','cmc_match_w_v7'].forEach(k=>localStorage.removeItem(k));}catch(e){}
+try{['cmc_match_team_v6','cmc_match_w_v6','cmc_match_team_v7','cmc_match_w_v7','cmc_match_team_v8','cmc_match_w_v8'].forEach(k=>localStorage.removeItem(k));}catch(e){}
 let W=Object.assign({},DEFAULT_W,load(LS_W)||{});
 let OPT={strict:true,showInactive:false,localOnly:true};
 let S={product:'',grade:'',region:'',school:'',channel:'',budget:'',parent:[],student:[],concern:[],decider:'',urgency:'',diff:'',style:{E:0,S:0,T:0,J:0}};
@@ -543,9 +543,8 @@ function score(c){
 
   // 破冰建立关系：陌生客户的信息挖掘、精准判断和后续 strong close 都依赖前期的情感黏合与互相信任
   const rp=c.rapport??6; d.rapport=rp/10;
-  const rpSrc=c.rapportSrc==='主管评分'?'主管评分':'估算';
-  if(rp>=8) ok.push(`破冰建立关系强（${rp}/10，${rpSrc}）：能让家长感到被认可、被重视，减少反复比机构`);
-  else if(rp<=6){risk.push(`破冰建立关系偏弱（${rp}/10，${rpSrc}）`);tip.push('首谈先破冰：先欣赏、认可孩子和家长，再谈方案；必要时安排关系型同事陪谈');}
+  if(rp>=8) ok.push(`破冰建立关系强（${rp}/10）`);
+  else if(rp<=6){risk.push(`破冰建立关系偏弱（${rp}/10）`);tip.push('首谈先破冰：先欣赏、认可孩子和家长，再谈方案；必要时安排关系型同事陪谈');}
   if(c.feedback) risk.push(c.feedback);
   // 3P 软实力：Passion/Persistence 比 Professional 更关键；难搞客户权重放大
   const p=c.p3||{passion:6,persistence:6,professional:6};
@@ -661,7 +660,7 @@ function render(){
       <div><div class="medal" style="background:${col}"><b>${r.total.toFixed(0)}</b><small>${r.excluded?'不适用':'No.'+rank}</small></div></div>
       <div>
         <div class="nm">${esc(c.name)} <span class="pill">${esc(c.city)}</span><span class="pill p">${prodName(c)}</span><span class="pill">${c.mbti.type}${c.mbti.src!=='测评'?'·'+c.mbti.src:''}</span><span class="pill ${r.conf[1]}">数据置信度 ${r.conf[0]}</span>${c.active?'':'<span class="pill b">暂停分单</span>'}</div>
-        <div class="muted" style="margin-top:4px">${esc(c.traits)}</div>${c.exp?`<div style="font-size:12px;color:#3d4556;margin-top:4px"><b>履历：</b>${esc(c.exp)}</div>`:""}${c.improve?`<div style="font-size:12px;color:var(--warn);margin-top:2px"><b>待提升：</b>${esc(c.improve)}</div>`:""}${`<div style="font-size:12px;margin-top:4px"><span class="pill ${(c.rapport??6)>=8?'g':(c.rapport??6)<=6?'b':'w'}">破冰建交 ${c.rapport??'待评'}/10${c.rapportSrc==='估算'?'（估）':''}</span></div>`}${c.p3?`<div style="font-size:12px;margin-top:4px"><span class="pill p">Passion ${c.p3.passion}</span><span class="pill p">Persistence ${c.p3.persistence}</span><span class="pill">Professional ${c.p3.professional}</span></div>`:""}
+        <div class="muted" style="margin-top:4px">${esc(c.traits)}</div>${c.exp?`<div style="font-size:12px;color:#3d4556;margin-top:4px"><b>履历：</b>${esc(c.exp)}</div>`:""}${c.improve?`<div style="font-size:12px;color:var(--warn);margin-top:2px"><b>待提升：</b>${esc(c.improve)}</div>`:""}${`<div style="font-size:12px;margin-top:4px"><span class="pill ${(c.rapport??6)>=8?'g':(c.rapport??6)<=6?'b':'w'}">破冰建交 ${c.rapport??'待评'}/10</span></div>`}${c.p3?`<div style="font-size:12px;margin-top:4px"><span class="pill p">Passion ${c.p3.passion}</span><span class="pill p">Persistence ${c.p3.persistence}</span><span class="pill">Professional ${c.p3.professional}</span></div>`:""}
         <ul class="reasons">
           ${r.ok.slice(0,6).map(x=>`<li class="ok">${esc(x)}</li>`).join('')}
           ${r.risk.map(x=>`<li class="risk">${esc(x)}</li>`).join('')}
@@ -688,7 +687,7 @@ function renderTeam(){
         <div>${radar([{v:Object.keys(COMPS).map(k=>c.comp[k]),color:'#1f4fd1',fill:.15}],Object.values(COMPS).map(n=>({n})),250,5)}</div>
         <div>${mbtiBars(c.mbti)}</div>
       </div>
-      <div style="font-size:12.5px;margin-top:6px"><b>销售特质：</b>${esc(c.traits)}</div>${c.exp?`<div style="font-size:12.5px;margin-top:4px"><b>履历亮点：</b>${esc(c.exp)}</div>`:""}${c.improve?`<div style="font-size:12.5px;margin-top:4px;color:var(--warn)"><b>待提升：</b>${esc(c.improve)}</div>`:""}<div class="bars" style="margin-top:8px"><div class="b" style="grid-template-columns:120px 1fr 32px"><span><b>破冰建立关系</b></span><span class="t"><i style="width:${(c.rapport??0)*10}%;background:${(c.rapport??6)>=8?'#14905a':(c.rapport??6)<=6?'#c63b3b':'#c27a00'}"></i></span><span>${c.rapport??'待评'}</span></div></div><div class="muted">${c.rapportSrc==='主管评分'?'主管评分（10分制）':'按画像估算，待主管评分'}</div>${c.feedback?`<div style="font-size:12.5px;margin-top:4px;color:var(--bad)"><b>${esc(c.feedback)}</b></div>`:''}${c.p3?`<div style="margin-top:8px">${Object.entries(P3K).map(([k,n])=>`<div class="bars"><div class="b" style="grid-template-columns:120px 1fr 32px"><span>${n}</span><span class="t"><i style="width:${c.p3[k]/10*100}%;background:${k==='professional'?'#8d94a3':'#1f4fd1'}"></i></span><span>${c.p3[k]}</span></div></div>`).join('')}<div class="muted">3P 依据：${esc(c.p3note||'待主管评估')}</div></div>`:""}
+      <div style="font-size:12.5px;margin-top:6px"><b>销售特质：</b>${esc(c.traits)}</div>${c.exp?`<div style="font-size:12.5px;margin-top:4px"><b>履历亮点：</b>${esc(c.exp)}</div>`:""}${c.improve?`<div style="font-size:12.5px;margin-top:4px;color:var(--warn)"><b>待提升：</b>${esc(c.improve)}</div>`:""}<div class="bars" style="margin-top:8px"><div class="b" style="grid-template-columns:120px 1fr 32px"><span><b>破冰建立关系</b></span><span class="t"><i style="width:${(c.rapport??0)*10}%;background:${(c.rapport??6)>=8?'#14905a':(c.rapport??6)<=6?'#c63b3b':'#c27a00'}"></i></span><span>${c.rapport??'待评'}</span></div></div>${c.feedback?`<div style="font-size:12.5px;margin-top:4px;color:var(--bad)"><b>${esc(c.feedback)}</b></div>`:''}${c.p3?`<div style="margin-top:8px">${Object.entries(P3K).map(([k,n])=>`<div class="bars"><div class="b" style="grid-template-columns:120px 1fr 32px"><span>${n}</span><span class="t"><i style="width:${c.p3[k]/10*100}%;background:${k==='professional'?'#8d94a3':'#1f4fd1'}"></i></span><span>${c.p3[k]}</span></div></div>`).join('')}</div>`:""}
       <div style="font-size:12.5px;margin-top:4px;color:var(--good)"><b>优先分配：</b>${esc(c.good)}</div>
       <div style="font-size:12.5px;margin-top:4px;color:var(--bad)"><b>谨慎分配：</b>${esc(c.bad)}</div>
       ${n?`<div class="note" style="margin-top:8px"><b>${c.mbti.type} 销售解读</b><br>优势：${n.s}<br>风险：${n.r}<br>管理建议：${n.m}</div>`:''}
@@ -724,12 +723,12 @@ function renderEdit(){
     <h3>家长类型适配</h3>${numGrid(c.parent,PARENTS,'parent')}
     <h3>学生类型适配</h3>${numGrid(c.student,STUDENTS,'student')}
     <h3>销售能力（1-5）</h3>${numGrid(c.comp,COMPS,'comp')}
-    <h3>破冰建立关系（1-10，主管评分）</h3>
+    <h3>破冰建立关系（1-10）</h3>
     <div class="row"><div><label class="f">分数</label><input type="number" min="1" max="10" step="0.5" data-p="rapport" value="${c.rapport??''}"></div>
-      <div><label class="f">来源</label><select data-p="rapportSrc">${['主管评分','估算'].map(x=>`<option ${c.rapportSrc===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+</div>
     <label class="f">主管备注（可选，会作为提示显示在推荐卡片上）</label><textarea data-p="feedback">${esc(c.feedback||'')}</textarea>
-    <h3>3P 软实力（1-10，主管评分）</h3>${numGrid(c.p3||(c.p3={passion:6,persistence:6,professional:6}),P3K,'p3')}
-    <label class="f">3P 评估依据</label><textarea data-p="p3note">${esc(c.p3note||'')}</textarea>
+    <h3>3P 软实力（1-10）</h3>${numGrid(c.p3||(c.p3={passion:6,persistence:6,professional:6}),P3K,'p3')}
+    <label class="f">3P 备注</label><textarea data-p="p3note">${esc(c.p3note||'')}</textarea>
     <label class="f">待提升</label><textarea data-p="improve">${esc(c.improve||'')}</textarea>
     <label class="f">销售特质</label><textarea data-p="traits">${esc(c.traits)}</textarea>
     <label class="f">履历亮点</label><textarea data-p="exp">${esc(c.exp||"")}</textarea>
